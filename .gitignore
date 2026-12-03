@@ -13,3 +13,8 @@ out
 .vercel
 .DS_Store
 npm-debug.log*
+
+# local agent tooling state
+.omc/
+receipts/
+review-receipts/
