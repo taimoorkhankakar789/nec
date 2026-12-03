@@ -61,8 +61,15 @@ export async function POST(request) {
         { status: 502 }
       );
     }
+  } else if (process.env.NODE_ENV === "production") {
+    // Fail closed: don't write patient details to hosted logs, and don't pretend the request was kept.
+    console.error("BOOKING_WEBHOOK_URL is not set; booking", booking.id, "was not saved.");
+    return NextResponse.json(
+      { ok: false, message: "Online booking is not available right now. Please call the clinic." },
+      { status: 503 }
+    );
   } else {
-    // No webhook configured: log so requests are not silently lost in development.
+    // Development only: log so test bookings are visible.
     console.log("New appointment request (no BOOKING_WEBHOOK_URL set):", booking);
   }
 

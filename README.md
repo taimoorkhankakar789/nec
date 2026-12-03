@@ -42,7 +42,7 @@ Edit `lib/clinic.js`. It holds the name, phone, address, hours, services, doctor
 Requests are validated on the server, then:
 
 - **If `BOOKING_WEBHOOK_URL` is set:** each request is sent as JSON to that URL. Set `BOOKING_WEBHOOK_SECRET` too if you want the receiver to check a shared secret in the `x-webhook-secret` header.
-- **If it is not set:** requests are logged to the server console. Fine for testing, but nothing is kept.
+- **If it is not set:** in development (`npm run dev`) requests are logged to the console. In production the API returns `503` and the form asks the visitor to call, so patient details never land in hosting logs and no booking is silently lost.
 
 Easy webhook options:
 
